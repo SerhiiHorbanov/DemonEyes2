@@ -625,7 +625,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5013dc73d25246519328275cbc658e22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Boids.Boid
-  _Velocity: {x: 1, y: 0}
+  _Velocity: {x: 0, y: 0}
   _MaxSignedDistanceToArena: -0.5
   _ArenaPullForce: 10
   _Arena: {fileID: 0}
@@ -687,6 +687,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.DamageInflicter
   _OnInflictedDamage:
+    m_PersistentCalls:
+      m_Calls: []
+  _OnCollidedWithoutInflictingDamage:
     m_PersistentCalls:
       m_Calls: []
   _Ignored: []
