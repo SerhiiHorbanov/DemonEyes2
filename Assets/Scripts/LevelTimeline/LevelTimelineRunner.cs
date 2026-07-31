@@ -28,7 +28,7 @@ namespace LevelTimeline
 		{
 			List<TimedLevelEvent> events = _Timeline._Events;
 		
-			for (int i = _nextEventToExpire; events[i]._TimeSeconds < _time && i < events.Count; i++)
+			for (int i = _nextEventToExpire; i < events.Count && events[i]._TimeSeconds < _time; i++)
 			{
 				ExecuteEvent(i);
 				_nextEventToExpire = i + 1;
