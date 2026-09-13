@@ -1,9 +1,22 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ArenaArea : MonoBehaviour
 {
 	[SerializeField] private float _Radius;
 
+	public static ArenaArea Instance { get; private set; }
+
+	public void Awake()
+	{
+		if (Instance != null)
+		{
+			Debug.LogError($"Instance of {GetType()} already exists while trying to create a new one.");
+			return;
+		}
+		Instance = this;
+	}
+	
 	public float GetSignedDistanceTo(Vector2 position, out Vector2 relativeArenaPosition)
 	{
 		relativeArenaPosition = (Vector2)transform.position - position;
