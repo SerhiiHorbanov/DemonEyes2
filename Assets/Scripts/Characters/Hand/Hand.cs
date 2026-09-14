@@ -11,6 +11,7 @@ namespace Characters.Hand
 		[SerializeField] private float _ForceMultiplier;
 		[SerializeField] private float _MaxSpeedMultiplier;
 
+		[SerializeField] private float _SlowMoveForce;
 		[SerializeField] private float _SlowMoveSpeed;
 		
 		[SerializeField] private AudioSource _MoveAudio;
@@ -31,6 +32,7 @@ namespace Characters.Hand
 			_MoveAudio.volume = _DefaultVolume;
 			_MoveAudio.PlayAtRandomPosition();
 		}
+		
 		public void MoveSlowlyTo(Vector2 position)
 		{
 			TargetPosition = position;
@@ -52,14 +54,38 @@ namespace Characters.Hand
 
 			if (_moveSlowly)
 			{
-				_rigidBody.linearVelocity = deltaPosition.normalized * _SlowMoveSpeed;
+				ApplySlowMovement(deltaPosition);
+				return;
 			}
+			
+			ApplyMovement(deltaPosition);
+		}
+		
+		private void ApplyMovement(Vector2 deltaPosition)
+		{
 			_rigidBody.AddForce(deltaPosition * _ForceMultiplier, ForceMode2D.Force);
 			float maxSpeed = deltaPosition.magnitude * 2 + 1;
 			if (_rigidBody.linearVelocity.magnitude > maxSpeed)
 			{
 				_rigidBody.linearVelocity = deltaPosition.normalized * maxSpeed;
 			}
+		}
+
+		private void ApplySlowMovement(Vector2 deltaPosition)
+		{
+			Vector2 prevVelocity = _rigidBody.linearVelocity;
+			
+			Vector2 targetVelocity = deltaPosition.normalized * _SlowMoveSpeed;
+			Vector2 targetDeltaVelocity = targetVelocity - _rigidBody.linearVelocity;
+			Vector2 forceDirection = targetDeltaVelocity.normalized;
+			
+			if (targetDeltaVelocity.magnitude < _SlowMoveForce * Time.fixedDeltaTime)
+			{
+				_rigidBody.linearVelocity = targetVelocity;
+				return;
+			}
+			
+			_rigidBody.AddForce(forceDirection * _SlowMoveForce, ForceMode2D.Force);
 		}
 	}
 }
