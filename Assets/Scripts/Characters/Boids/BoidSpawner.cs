@@ -26,5 +26,10 @@ namespace Characters.Boids
 			
 			boidTransform.position = position * _distanceFromCenter;
 		}
+
+		private void OnDestroy()
+		{
+			EventBus<BoidSpawnEvent>.Event -= Spawn;
+		}
 	}
 }
