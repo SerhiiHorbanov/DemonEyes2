@@ -16,16 +16,27 @@ namespace Characters.Hand
 		[FormerlySerializedAs("_Hand")] [SerializeField] private Hand _hand;
 		private bool _isTargetInTrigger;
 
-		private void Awake()
+		public void SetTarget(Transform target)
+			=> _target = target;
+		
+		public void SetHand(Hand hand)
 		{
-			_boxTrigger = GetComponent<BoxCollider2D>();
+			if (_hand != null)
+				_hand.MoveSlowlyTo(_hand.transform.position);
+			_hand = hand;
 		}
-
-		private void ApplyLayoutBox(MinMaxAABB box)
+		
+		public void ApplyLayoutBox(MinMaxAABB box)
 		{
 			Vector2 offset = (Vector3)box.Center - transform.position;
 			_boxTrigger.offset = offset;
-			_boxTrigger.size = new Vector2(box.Extents.x, box.Extents.y);
+			Vector2 boxTriggerSize = new Vector2(box.Extents.x, box.Extents.y);
+			_boxTrigger.size = boxTriggerSize;
+		}
+		
+		private void Awake()
+		{
+			_boxTrigger = GetComponent<BoxCollider2D>();
 		}
 		
 		private void Update()

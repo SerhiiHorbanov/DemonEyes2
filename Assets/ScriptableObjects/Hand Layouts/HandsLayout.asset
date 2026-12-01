@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91e0c9351fd4cbda68c8ba1a73876f2, type: 3}
+  m_Name: HandsLayout
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Hand.HandsLayout
+  Boxes:
+  - Min:
+      x: -30
+      y: -100
+      z: 0
+    Max:
+      x: 1
+      y: 100
+      z: 0
+  - Min:
+      x: -1
+      y: -100
+      z: 0
+    Max:
+      x: 30
+      y: 100
+      z: 0
