@@ -7,6 +7,7 @@ namespace Characters
 	public class Health : MonoBehaviour, IDamageable
 	{
 		[FormerlySerializedAs("_OnDeath")] public UnityEvent OnDeath;
+		public UnityEvent OnDamage;
 
 		[FormerlySerializedAs("_GodMode")] [SerializeField] private bool _godMode;
 		[FormerlySerializedAs("_Hp")] [SerializeField] private int _hp;
@@ -21,7 +22,7 @@ namespace Characters
 				return;
 			
 			_hp -= damage;
-
+			OnDamage.Invoke();
 			if (_hp > 0 || _isDead)
 				return;
 			
