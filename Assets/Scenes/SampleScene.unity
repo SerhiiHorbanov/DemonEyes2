@@ -752,6 +752,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lighter
       objectReference: {fileID: 0}
+    - target: {fileID: 8373027802817238064, guid: 082a75ef87d979440852520791632a7b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1083,11 +1087,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 964502332}
     - target: {fileID: 370425351508753730, guid: fc3bc95eb369a1e498a931458b6081a0, type: 3}
+      propertyPath: _arena
+      value: 
+      objectReference: {fileID: 964502332}
+    - target: {fileID: 370425351508753730, guid: fc3bc95eb369a1e498a931458b6081a0, type: 3}
       propertyPath: _TimePerSide
       value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 370425351508753730, guid: fc3bc95eb369a1e498a931458b6081a0, type: 3}
+      propertyPath: _timePerSide
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 370425351508753730, guid: fc3bc95eb369a1e498a931458b6081a0, type: 3}
       propertyPath: _MaxSidesAmountExclusive
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 370425351508753730, guid: fc3bc95eb369a1e498a931458b6081a0, type: 3}
+      propertyPath: _maxSidesAmountExclusive
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3874086491562636741, guid: fc3bc95eb369a1e498a931458b6081a0, type: 3}

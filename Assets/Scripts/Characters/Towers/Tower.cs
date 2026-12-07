@@ -10,6 +10,7 @@ namespace Characters.Towers
 	{
 		private Vector2 _targetPosition;
 		[FormerlySerializedAs("_Speed")] public float Speed;
+		[SerializeField] private int _heartsLeft;
 		
 		private Rigidbody2D _rigidBody;
 		private BoidFactory _boidFactory;
@@ -31,11 +32,24 @@ namespace Characters.Towers
 			Vector2 direction = deltaPosition.normalized;
 			
 			_rigidBody.linearVelocity = direction * Speed;
+
+			if (_heartsLeft <= 0)
+				Die();
+		}
+
+		private void Die()
+		{
+			Destroy(gameObject);
 		}
 
 		public void MoveTowards(Vector2 target)
 		{
 			_targetPosition = target;
+		}
+		
+		public void DecrementHearts()
+		{
+			_heartsLeft -= 1;
 		}
 	}
 }
