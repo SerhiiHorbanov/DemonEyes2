@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -23,6 +24,8 @@ namespace Characters.Player
 			_input.actions["Secondary Ability"].performed += SecondaryAbilityPerformed;
 			_input.actions["Secondary Ability"].canceled += SecondaryAbilityCanceled;
 			_input.actions["Pointer Aim"].performed += PointerAimPerformed;
+
+			Cursor.visible = false;
 		}
 
 		private void PointerAimPerformed(InputAction.CallbackContext obj)
@@ -57,6 +60,11 @@ namespace Characters.Player
 		{
 			Vector2 value = context.ReadValue<Vector2>();
 			_character.SetMoveDirection(value);
+		}
+
+		private void OnDestroy()
+		{
+			Cursor.visible = true;
 		}
 	}
 }
