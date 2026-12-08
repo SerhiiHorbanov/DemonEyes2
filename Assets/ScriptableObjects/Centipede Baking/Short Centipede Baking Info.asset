@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d85b2e09837c4d04b22d405382a34802, type: 3}
   m_Name: Short Centipede Baking Info
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Centipede.CentipedeBakingInfo
-  _SegmentPrefabs:
+  SegmentPrefabs:
+  - {fileID: 640683040634504424, guid: 38ecebdfea0126c4eaaf0705a791dcf3, type: 3}
   - {fileID: 640683040634504424, guid: 38ecebdfea0126c4eaaf0705a791dcf3, type: 3}
   - {fileID: 640683040634504424, guid: 38ecebdfea0126c4eaaf0705a791dcf3, type: 3}
   - {fileID: 640683040634504424, guid: 38ecebdfea0126c4eaaf0705a791dcf3, type: 3}

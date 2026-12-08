@@ -51,11 +51,7 @@ namespace Characters.Centipede
 			
 			transform.position += (Vector3)(_direction * (_speed * Time.fixedDeltaTime));
 			
-			// Temporary walking in circles behavior. It's for debugging purposes
-			float angleOfDirectionRad = Mathf.Atan2(_direction.y, _direction.x);
-			float newAngleOfDirectionRad = angleOfDirectionRad + Time.fixedDeltaTime;
-			_direction = new(Mathf.Cos(newAngleOfDirectionRad), Mathf.Sin(newAngleOfDirectionRad));
-			transform.eulerAngles = new(0, 0, angleOfDirectionRad * Mathf.Rad2Deg);
+			transform.eulerAngles = new Vector3(0, 0, Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg);
 		}
 
 		public CentipedeSegmentRecord GetRecordForDelay(int delay)
@@ -81,6 +77,11 @@ namespace Characters.Centipede
 					DestroyImmediate(segment.gameObject);
 			}
 			_segments.Clear();
+		}
+
+		public void SetDirection(Vector2 direction)
+		{
+			_direction = direction;
 		}
 	}
 }

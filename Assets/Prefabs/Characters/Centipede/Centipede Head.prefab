@@ -101,6 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4581423180768155939}
   - component: {fileID: 1917848816501134383}
+  - component: {fileID: 6336221968080896758}
   m_Layer: 0
   m_Name: Centipede Head
   m_TagString: Untagged
@@ -136,7 +137,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03fc4b34692e4095aa5db11357c21d2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Centipede.CentipedeHead
-  _Segments: []
-  _Speed: 1
-  _ReservedRecordsCount: 50
-  _Length: 1
+  _segments: []
+  _speed: 1
+  _reservedRecordsCount: 50
+  Length: 1
+--- !u!114 &6336221968080896758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6485500072382341565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0b4e32701854ecf9110556ae0eb9ba7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Centipede.CentipedeController
+  _head: {fileID: 1917848816501134383}
+  _circlingRadius: 5
