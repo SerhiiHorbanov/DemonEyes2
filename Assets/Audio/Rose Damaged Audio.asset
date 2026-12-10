@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-9077571137039961920
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: u_xjrmmgxfru-hit-plant-01-266293_{-9077571137039961920}
+  m_AudioClip: {fileID: 8300000, guid: 694664571e70b23459ea4a5ea35e1d0c, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &1701129000478075216
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: u_xjrmmgxfru-hit-plant-02-266291_{1701129000478075216}
+  m_AudioClip: {fileID: 8300000, guid: ea44ed3b86eaabc4a9bf6273c3aa7c2c, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Rose Damaged Audio
+  m_Volume: -9
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: -2, y: 0}
+  m_PitchRandomizationRange: {x: -100, y: 100}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: -9077571137039961920}
+  - {fileID: 7109057341812610137}
+  - {fileID: 7550261912243881628}
+  - {fileID: 1701129000478075216}
+  m_AvoidRepeatingLast: 1
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 1
+  m_PitchRandomizationEnabled: 1
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0
+--- !u!1233149941 &7109057341812610137
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: u_xjrmmgxfru-hit-plant-01-266293_{7109057341812610137}
+  m_AudioClip: {fileID: 8300000, guid: 694664571e70b23459ea4a5ea35e1d0c, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &7550261912243881628
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: u_xjrmmgxfru-hit-plant-02-266291_{7550261912243881628}
+  m_AudioClip: {fileID: 8300000, guid: ea44ed3b86eaabc4a9bf6273c3aa7c2c, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
