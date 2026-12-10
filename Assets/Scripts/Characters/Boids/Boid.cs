@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Characters.Player;
 using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -35,6 +36,10 @@ namespace Characters.Boids
 		private void Awake()
 		{
 			Boids.Add(this);
+
+			Transform target = PlayerCharacter.Instance?.transform;
+			ArenaArea arena = ArenaArea.Instance;
+			Initialize(target, arena);
 		}
 
 		public void Initialize(Transform target, ArenaArea arena)
@@ -144,6 +149,13 @@ namespace Characters.Boids
 		
 		private bool ShouldApplyArenaPullForce(out Vector2 relativeArenaPosition)
 		{
+			if (_arena == null)
+			{
+				Debug.LogError($"Arena is null in Boid component of {gameObject.name}.");
+				relativeArenaPosition = Vector2.zero;
+				return false;
+			}
+			
 			float distance = _arena.GetSignedDistanceTo(transform.position, out relativeArenaPosition);
 
 			return distance > _maxSignedDistanceToArena;

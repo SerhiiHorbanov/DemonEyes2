@@ -223,11 +223,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43d06afc48944c96a2079586f563855e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Hand.Hand
-  _ForceMultiplier: 5
-  _MaxSpeedMultiplier: 2
-  _SlowMoveSpeed: 1
+  _ForceMultiplier: 3
+  _MaxSpeedMultiplier: 1
+  _SlowMoveForce: 20
+  _SlowMoveSpeed: 2
   _MoveAudio: {fileID: 6180120831026078430}
-  _AudioFadeTime: 0.5
+  _AudioFadeTime: 0.3
   _DefaultVolume: 1
 --- !u!82 &6180120831026078430
 AudioSource:

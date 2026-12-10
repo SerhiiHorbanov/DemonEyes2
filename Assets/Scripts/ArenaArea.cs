@@ -1,24 +1,23 @@
-using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 public class ArenaArea : MonoBehaviour
 {
-	public static ArenaArea Instance { get; private set; }
-	
 	[FormerlySerializedAs("_Radius")] [SerializeField] private float _radius;
 
-	private void Awake()
+	public static ArenaArea Instance { get; private set; }
+
+	public void Awake()
 	{
 		if (Instance != null)
 		{
-			Debug.LogError("ArenaArea already exists!");
+			Debug.LogError($"Instance of {GetType()} already exists while trying to create a new one.");
 			return;
 		}
 		Instance = this;
 	}
-
+	
 	public float GetSignedDistanceTo(Vector2 position, out Vector2 relativeArenaPosition)
 	{
 		relativeArenaPosition = (Vector2)transform.position - position;
