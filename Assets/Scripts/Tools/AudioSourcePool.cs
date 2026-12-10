@@ -7,6 +7,9 @@ namespace Tools
     {
         [FormerlySerializedAs("_Sources")] [SerializeField] public AudioSource[] Sources;
 
+        public void TryPlayEmptySource()
+            => PlayEmptySource();
+        
         public bool PlayEmptySource()
         {
             foreach (AudioSource source in Sources)
