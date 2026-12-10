@@ -13,6 +13,8 @@ namespace Characters
 		[FormerlySerializedAs("_Hp")] [SerializeField] private int _hp;
 		private bool _isDead;
 		
+		public int Hp => _hp;
+		
 		public void DestroyThis()
 			=> Destroy(gameObject);
 		
