@@ -79,7 +79,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -10
+  m_SortingOrder: -128
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0.4056604, g: 0.40355554, b: 0.38461196, a: 1}
@@ -136,4 +136,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a7b42253753df64d82ed911ff501ece, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArenaArea
-  _Radius: 10
+  _radius: 10
