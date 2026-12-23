@@ -27,7 +27,7 @@ namespace Characters.Player
 			_projectileFactory.SpawnProjectile(projectileZRotation);
 
 			
-			_shotAudio.PlayEmptySource();
+			_shotAudio.PlayEnsured();
 		}
 	}
 }

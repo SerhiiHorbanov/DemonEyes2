@@ -1,22 +1,20 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Tools
 {
     public class AudioSourcePool : MonoBehaviour
     {
-        [SerializeField] public bool WarnAboutBeingUnableToPlay = true;
         [SerializeField] public bool DestroyAfterAllStoppedPlaying;
+        [SerializeField] private GameObject _SourcePrefab;
+        private readonly List<AudioSource> _sources = new();
         
-        [FormerlySerializedAs("_Sources")] [SerializeField] public AudioSource[] Sources;
-
         public void TryPlayEmptySource()
             => PlayEmptySource();
         
         public bool PlayEmptySource()
         {
-            foreach (AudioSource source in Sources)
+            foreach (AudioSource source in _sources)
             {
                 if (source.isPlaying)
                     continue;
@@ -25,15 +23,28 @@ namespace Tools
                 return true;
             }
             
-            if (WarnAboutBeingUnableToPlay)
-                Debug.LogWarning("No empty audio source found. Consider increasing pool size.");
-            
             return false;
         }
 
+        public void PlayEnsured()
+        {
+            if (PlayEmptySource())
+                return;
+            
+            GameObject sourceObject = Instantiate(_SourcePrefab, transform);
+            AudioSource source = sourceObject.GetComponent<AudioSource>();
+            if (source == null)
+            {
+                Debug.LogError("Audio Source component was not found on a prefab used in AudioSourcePool");
+            }
+            
+            _sources.Add(source);
+            source.Play();
+        }
+        
         public bool IsPlaying()
         {
-            foreach (AudioSource source in Sources)
+            foreach (AudioSource source in _sources)
             {
                 if (source.isPlaying)
                     return true;
@@ -48,6 +59,5 @@ namespace Tools
                 Destroy(gameObject);
             }
         }
-        
     }
 }

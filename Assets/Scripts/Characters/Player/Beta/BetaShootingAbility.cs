@@ -28,7 +28,7 @@ namespace Characters.Beta
 				float projectileZRotation = lookingRotationDeg + Random.Range(-_halfSpread, _halfSpread);
 				_projectileFactory.SpawnProjectile(projectileZRotation);
 			}
-			_shotAudio.PlayEmptySource();
+			_shotAudio.PlayEnsured();
 		}
 	}
 }
