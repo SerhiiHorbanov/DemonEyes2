@@ -17,7 +17,7 @@ AudioRandomContainer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Alpha Shot Audio
-  m_Volume: -18
+  m_Volume: -36
   m_Pitch: -200
   m_AutomaticTriggerTime: 0
   m_LoopCount: 1

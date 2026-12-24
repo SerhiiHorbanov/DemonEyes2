@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8469048595368162983}
   - component: {fileID: 1537670755579117318}
   - component: {fileID: 4056024320013281857}
+  - component: {fileID: 1457849194000282184}
   m_Layer: 6
   m_Name: Player Projectile
   m_TagString: Untagged
@@ -76,8 +77,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88f1d634056f4c72ab8abf9e339af25e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.PlayerProjectile
-  _Speed: 3
-  _Lifetime: 2
+  _lifetime: 2
 --- !u!114 &8469048595368162983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90,7 +90,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f252114dfdf703d4b9ad4af993ef1f67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.DamageInflicter
-  _OnInflictedDamage:
+  OnInflictedDamage:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1537670755579117318}
@@ -105,7 +105,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  _OnCollidedWithoutInflictingDamage:
+  OnCollidedWithoutInflictingDamage:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1537670755579117318}
@@ -120,8 +120,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  _Ignored: []
-  _Damage: 1
+  Ignored: []
+  _damage: 1
 --- !u!114 &1537670755579117318
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,12 +164,34 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.35
+  m_Radius: 0.15
+--- !u!95 &1457849194000282184
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 58873432790524859}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 788cdc00fc40c2d48a5943c7cbafabda, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2355947837463779934
 GameObject:
   m_ObjectHideFlags: 0
@@ -181,7 +203,7 @@ GameObject:
   - component: {fileID: 2648054996268907540}
   - component: {fileID: 631547452044951390}
   m_Layer: 6
-  m_Name: Circle
+  m_Name: Alpha Projectile Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -256,7 +278,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.16, y: 0.16}
+  m_Size: {x: 0.08, y: 0.08}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1

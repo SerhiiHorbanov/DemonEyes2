@@ -177,6 +177,9 @@ MonoBehaviour:
   _isAutomatic: 1
   _canBeBuffered: 0
   _cooldown: 0.1
+  _spreadDeg: 10
+  _projectileSpeed: 6.5
+  _projectileSpeedSpread: 1
   _shotAudio: {fileID: 2883446674018248193}
 --- !u!114 &7646677738804711920
 MonoBehaviour:

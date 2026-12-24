@@ -12,6 +12,7 @@ namespace Characters.Beta
 
 		[FormerlySerializedAs("_HalfSpread")] [SerializeField] private float _halfSpread;
 		[FormerlySerializedAs("_ProjectileCount")] [SerializeField] private int _projectileCount;
+		[SerializeField] private float _projectileSpeed;
 		[FormerlySerializedAs("_ShotAudio")] [SerializeField] private AudioSourcePool _shotAudio;
 		
 		private void Awake()
@@ -26,7 +27,7 @@ namespace Characters.Beta
 			for (int i = 0; i < _projectileCount; i++)
 			{
 				float projectileZRotation = lookingRotationDeg + Random.Range(-_halfSpread, _halfSpread);
-				_projectileFactory.SpawnProjectile(projectileZRotation);
+				_projectileFactory.SpawnProjectile(projectileZRotation, _projectileSpeed);
 			}
 			_shotAudio.PlayEnsured();
 		}
